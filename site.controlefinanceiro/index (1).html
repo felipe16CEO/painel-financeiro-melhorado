@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Controle suas receitas e despesas de forma simples e visual." />
+  <title>FinançasPro — Controle Financeiro</title>
+
+  <!-- Chart.js (carregado uma única vez) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Tela de autenticação ──────────────────────────────── -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-icon">💰</span>
+        <h2>FinançasPro</h2>
+        <p class="subtitle">Faça login para continuar</p>
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <button class="btn btn-primary" id="btnEntrar">Entrar</button>
+      <button class="btn btn-secondary" id="btnCadastrar">Criar conta</button>
+    </div>
+  </div>
+
+  <!-- ─── Dashboard principal ───────────────────────────────── -->
+  <div id="sistema">
+
+    <!-- Top bar -->
+    <nav class="topbar">
+      <div class="topbar-brand">
+        <span class="icon">💰</span>
+        FinançasPro
+      </div>
+      <div class="topbar-user">
+        <span id="userEmail"></span>
+        <button class="btn btn-secondary" id="btnSair">Sair</button>
+      </div>
+    </nav>
+
+    <main class="main">
+
+      <!-- Totais -->
+      <section class="dashboard" aria-label="Resumo financeiro">
+        <div class="card balance">
+          <div class="card-accent"></div>
+          <h3>Saldo Total</h3>
+          <div class="amount" id="totalBalance">R$ 0,00</div>
+        </div>
+        <div class="card income">
+          <div class="card-accent"></div>
+          <h3>Total de Receitas</h3>
+          <div class="amount" id="totalIncome">R$ 0,00</div>
+        </div>
+        <div class="card expense">
+          <div class="card-accent"></div>
+          <h3>Total de Despesas</h3>
+          <div class="amount" id="totalExpense">R$ 0,00</div>
+        </div>
+      </section>
+
+      <!-- Formulário de transação -->
+      <section class="form-section" aria-label="Adicionar transação">
+        <h2 class="section-title">＋ Nova Transação</h2>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="description">Descrição</label>
+            <input type="text" id="description" placeholder="Ex: Salário, Almoço, Uber…" />
+          </div>
+          <div class="field">
+            <label for="amount">Valor (R$)</label>
+            <input type="number" id="amount" placeholder="0,00" step="0.01" min="0.01" />
+          </div>
+          <div class="field">
+            <label for="category">Categoria</label>
+            <select id="category">
+              <option value="Salário">Salário</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Investimento">Investimento</option>
+              <option value="Aluguel">Aluguel</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Educação">Educação</option>
+              <option value="Diversão">Diversão</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="type">Tipo</label>
+            <select id="type">
+              <option value="income">Receita</option>
+              <option value="expense">Despesa</option>
+            </select>
+          </div>
+          <button class="btn btn-green" id="btnAdicionar">Adicionar</button>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="date">Data</label>
+            <input type="date" id="date" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Lista de transações -->
+      <section class="transactions" aria-label="Transações">
+        <h2 class="section-title">Transações</h2>
+
+        <div class="filter-group" id="filterGroup" role="group" aria-label="Filtrar transações">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="income">Receitas</button>
+          <button class="filter-btn" data-filter="expense">Despesas</button>
+        </div>
+
+        <div class="transaction-list" id="transactionList">
+          <div class="no-data">Nenhuma transação ainda</div>
+        </div>
+      </section>
+
+      <!-- Gráficos -->
+      <section class="charts" aria-label="Gráficos">
+        <div class="chart-card">
+          <h2 class="section-title">Despesas por Categoria</h2>
+          <div id="expenseChartContainer" style="flex:1;position:relative;">
+            <canvas id="expenseChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h2 class="section-title">Histórico Mensal</h2>
+          <div id="monthlyChartContainer" style="flex:1;position:relative;">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- app.js como módulo ES para suportar import/export -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
